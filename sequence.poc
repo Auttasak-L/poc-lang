@@ -21,16 +21,15 @@ s135 := [1:+2:6];
 
 // Transform the original
 // sequence by multiply
-// all of them by 2
+// all of them by 3
 mul3 := (v) {v*3};
-s036 := [0:3]... | mul3;
+s036 := (v:...[0:3]) {mul3(v)};
 
 // Take only the odd value
-isOdd := (_%2==1);
-ifOdd := isOdd(v:=_) -> v;
-s135s := [1:]... | ifOdd;
+isOdd := (v) {v%2==1};
+ifOdd := (v) {isOdd(v) -> v};
+s135s := (v:...[1:]) {ifOdd(v)};
 
 //--------------------------------------
 // End-of-file
 //--------------------------------------
-
