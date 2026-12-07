@@ -1,0 +1,101 @@
+
+//--------------------------------------
+// Function
+//--------------------------------------
+
+// Assume that 'x+y' is valid
+add := (x, y) {x+y};
+
+//------------------
+
+// Declare base function
+//  v
+add := (x:i64, y:i64) {x+y};
+//        ^      ^
+// Type of 'x' and 'y' could
+// be specified explicitly
+
+// Overloaded function
+//  v
+add += (x:f64, y:f64) {x+y};
+
+add(  1,   2) // Call 'add(i64, i64)' -> '  3'
+add(1.0, 2.0) // Call 'add(f64, f64)' -> '3.0'
+
+// Redeclare base function,
+// ignore previous definitons
+// of 'add'
+//  v
+add := (x, y) {0};
+//             ^
+// Always returns '0'
+
+add(  1,   2) // Call 'add(x, y)' -> '0'
+add(1.0, 2.0) // Call 'add(x, y)' -> '0'
+
+//------------------
+
+// Type of 'x' and 'y' could be
+// constrained usings concepts
+// such as 'Num'
+//
+// Note:
+// - Type of 'x' and 'y' might
+//   be different since 'x' and
+//   'y' binded to 'X' and 'Y'
+//   respectively
+// - Type 'X' and 'Y' will be
+//   determined the specified
+//   value of 'x' and 'y'
+add := (x:Num, y:Num) {x+y};
+// -- or --
+add := (x:Num, y:Num) Num {x+y};
+// -- or --
+add := <X:Num, Y:Num> (x:X, y:Y) {x+y};
+// -- or --
+add := <X:Num, Y:Num> (x:X, y:Y) Num {x+y};
+
+//  Type X will be 'i64'
+//  v
+add(3, 4.0) // Result will be 'i64+f64 -> f64'
+//     ^
+//  Type Y will be 'f64'
+
+//  Type X will be 'f64'
+//  v
+add<f64, f64>(3, 4.0) // Result will be 'f64'
+//       ^
+//  Type Y will be 'f64'
+
+//------------------
+
+// Bind 'x' and 'y' to the same
+// type could ensures that both
+// of them have the same type
+// ('N')
+add := <N:Num> (x:N, y:N) {x+y};
+// -- or --
+add := <N:Num> (x:N, y:N) Num {x+y};
+
+//------------------
+
+// Function could be constructed
+// from the expression involves
+// '_'
+add := (_ + _);
+
+// Order of arguments could be
+// rearranged using '_' with
+// additional position number
+add := (_1 + _0);
+
+//------------------
+
+// Count how many times this
+// function was called
+frq := <N:Num> [c:=N{0}] (d:=N{1}) {c+=d};
+
+//--------------------------------------
+// End-of-file
+//--------------------------------------
+

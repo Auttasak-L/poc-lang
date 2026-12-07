@@ -1,0 +1,40 @@
+
+//--------------------------------------
+// Sequence
+//--------------------------------------
+
+// Infinite sequence
+// (as {1, 2, 3, ...})
+s123s := [1:];
+
+// Infinite even sequence
+// (as {0, 2, 4, ...})
+s024 := [0:+2:];
+
+// Finite sequence
+// (as {1, 2, 3})
+s123 := [1:4];
+
+// Finite odd sequence
+// (as {1, 3, 5})
+s135 := [1:+2:6];
+
+// Transform the original
+// sequence by multiply
+// all of them by 2
+mul3 := (v) {v*3};
+s036 := mul2([0:3])...;
+
+// Take only the odd value
+isOdd := (_%2==1);
+s135s := [1:]... isOdd(v:=_) -> v;
+// -- or --
+ifOdd := isOdd(v:=_) -> v
+s135s := [1:]... ifOdd;
+// -- or --
+s135s := ifOdd([1:])...;
+
+//--------------------------------------
+// End-of-file
+//--------------------------------------
+
